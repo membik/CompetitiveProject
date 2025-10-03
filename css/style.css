@@ -1,0 +1,133 @@
+* {
+    margin, padding: 0;
+}
+
+html, body {
+    height: 100%;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #0a1321;
+    background: linear-gradient(345deg,rgba(10, 19, 33, 1) 0%, rgba(27, 52, 56, 1) 100%);
+    overflow: hidden;
+    font-family: sans-serif;
+}
+
+#app {
+    position: relative;
+    width: 100%;
+    height: auto;      /* вместо фиксированных 10% */
+    min-height: 70px; /* минимальная высота, чтобы кнопка не налезала на шар */
+}
+
+#micBtn {
+    position: absolute;
+    bottom: -40px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 10px 20px;
+    font-size: 1.5rem;
+    border: none;
+    border-radius: 50px;
+    backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+#micBtn > img {
+    filter: invert(1) brightness(80%);
+}
+
+#sphere {
+  position: absolute;       /* важно для центрирования */
+  top: -90%;
+  left: 50%;
+  width: 150px;
+  height: 150px;
+  background-color: rgb(110,205,51);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 20px rgba(110,205,51,0.5);
+  transition: width 0.1s, height 0.1s, background-color 0.1s, box-shadow 0.1s;
+}
+
+button {
+  z-index: 10;
+  position: relative;
+  margin-top: 20px;
+  padding: 10px 20px;
+  font-size: 20px;
+}
+
+nav {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  max-width: 500px;
+}
+
+.menu {
+  display: flex;
+  justify-content: space-around; 
+  align-items: center;        /* выравниваем все вкладки по центру вертикали */
+  height: 50px;               /* высота меню */
+  padding: 10px 20px;
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.menu .tab {
+  flex: 1;
+  display: flex;             
+  flex-direction: column;    /* иконка сверху, текст снизу */
+  align-items: center;       /* центрируем по горизонтали */
+  justify-content: center;   /* центрируем по вертикали */
+  gap: 10px;                  /* расстояние между иконкой и текстом */
+  font-size: 12px;           
+  color: #bdbdbd;
+  text-decoration: none;
+  height: 60px;              /* фиксированная высота вкладки */
+  box-sizing: border-box;    /* чтобы паддинги не ломали высоту */
+  transition: transform 0.2s, color 0.3s;
+}
+
+.menu .tab img {
+  display: block;           /* убираем нижние отступы inline-block */
+  max-width: 100%;          /* иконка не вылезет из контейнера */
+  height: auto;             /* сохраняем пропорции */
+  filter: invert(1) brightness(80%);
+}
+
+.menu .tab.active {
+  color: #6ed233;            /* зелёный акцент для активной вкладки */
+  transform: scale(1.2);
+}
+
+.menu .tab .icon {
+    width: 24px;   /* базовый размер, можно переопределять */
+    height: 24px;
+}
+
+.menu .tab .chat-icon {
+    width: 22px;
+    height: 22px;
+}
+
+.menu .tab .avatars-icon {
+    width: 30px;
+    height: 30px;
+}
+
+.menu .tab .learning-icon {
+    width: 30px;
+    height: 30px;
+}
